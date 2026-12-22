@@ -1,0 +1,118 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+### PING 
+GET http://localhost:5163/api/ping
+
+
+### PING (SECURED)(401 Unauthorized)
+GET http://localhost:5163/api/ping/secured
+
+
+### PING (SECURED)(200 Authorized)
+GET http://localhost:5163/api/ping/secured
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+
+
+### LOGIN (401 Unauthorized)(Incorrect email)
+POST http://localhost:5163/api/user/login
+Content-Type: application/json
+
+{
+  "email": "dean",
+  "password": "password1234"
+}
+
+
+### LOGIN (401 Unauthorized)(Incorrect password)
+POST http://localhost:5163/api/user/login
+Content-Type: application/json
+
+{
+  "email": "dean@example.com",
+  "password": "pw"
+}
+
+
+### LOGIN (200 Authorized)
+POST http://localhost:5163/api/user/login
+Content-Type: application/json
+
+{
+  "email": "dean@example.com",
+  "password": "password1234"
+}
+
+
+### REGISTER (400 BAD REQUEST)
+POST http://localhost:5163/api/user/register
+Content-Type: application/json
+
+{
+  "email": "dean@example.com",
+  "password": "password1234"
+}
+
+
+### REGISTER (201 CREATED)
+POST http://localhost:5163/api/user/register
+Content-Type: application/json
+
+{
+  "email": "joe@gmail.com",
+  "password": "aasdfQA3@!67"
+}
+
+
+### DELETE USER (NO JWT)(401 UNAUTHORIZED)
+DELETE http://localhost:5163/api/user/delete/1102
+
+
+### DELETE USER (SECURE)(204 NO CONTENT - DELETED)
+DELETE http://localhost:5163/api/user/delete/1102
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbkBleGFtcGxlLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NjUyMjY1fQ.XWcqliuZX-w6ZIe42v-BJaUhtjmTkFD5TY5UqrcVCcY
+
+
+### GET ALL TICKETS (401 Unauthorized)
+GET http://localhost:5163/api/ticket/all
+
+
+### GET ALL TICKETS (200 Authorized)
+GET http://localhost:5163/api/ticket/all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+
+
+### GET TICKET (BY ID) (200 Authorized)
+GET http://localhost:5163/api/ticket/id/100
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+
+
+### GET TICKET (BY NAME) (200 Authorized)
+GET http://localhost:5163/api/ticket/name/Dean
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+
+
+### CREATE TICKET
+POST http://localhost:5163/api/ticket/create
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "type": "WeekendPass",
+  "expiry": "2026-12-31"
+}
+
+### UPDATE TICKET
+PUT http://localhost:5163/api/ticket/update/2104
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY
+Content-Type: application/json
+
+{
+  "name": "BobsYourUncle",
+  "type": "DailyPass",
+  "expiry": "2027-12-31"
+}
+
+### DELETE TICKET 
+DELETE http://localhost:5163/api/ticket/delete/2105
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVhbiIsImV4cCI6MTc5NzU3Nzc2NH0.JTHsZVbQ3vJs8SqVxnKGh4N_QhvxKTvF6cjBWQUEoKY

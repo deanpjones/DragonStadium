@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Dragon.API/Dragon.API.csproj" Id="91fda0b9-9361-4ff2-a109-f7e97aa00385" />
+  <Project Path="Dragon.Client.Console/Dragon.Client.Console.csproj" Id="958cf70b-0c61-4f2a-b924-4102a7c8a217" />
+  <Project Path="Dragon.Core/Dragon.Core.csproj" Id="56164347-703e-42c8-b3f1-486199381e61" />
+  <Project Path="Dragon.Database/Dragon.Database.csproj" />
+  <Project Path="Dragon.Shared/Dragon.Shared.csproj" Id="12eee102-18b5-4105-b11d-2220ba3e30a5" />
+</Solution>
